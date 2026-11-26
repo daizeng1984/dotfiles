@@ -1,6 +1,9 @@
 patch:
-  # Enable Fuzzy Pinyin for Rime-ice
-  "speller/algebra/@before 0": xform/^([b-df-hj-r-tw-z])h/$1/
-  "speller/algebra/@before 1": xform/^(z|c|s)([^h])/$1h$2/
-  "speller/algebra/@before 2": xform/^(z|c|s)$/$1h/
-
+  # 模糊音：平翘舌 + 前后鼻音不分（derive 保留原拼写，只额外派生，不会让正确拼音失效）
+  # 插在 algebra 最前面，这样后面的超级简拼 / 纠错规则也能作用到派生出来的拼写上
+  # 平翘舌：zh/ch/sh <-> z/c/s
+  "speller/algebra/@before 0": derive/^([zcs])h/$1/          # zhi -> zi
+  "speller/algebra/@before 1": derive/^([zcs])([^h])/$1h$2/  # zi  -> zhi
+  # 前后鼻音：an/en/in <-> ang/eng/ing（含 ian<->iang、uan<->uang）
+  "speller/algebra/@before 2": derive/([aei])n$/$1ng/        # an -> ang
+  "speller/algebra/@before 3": derive/([aei])ng$/$1n/        # ang -> an

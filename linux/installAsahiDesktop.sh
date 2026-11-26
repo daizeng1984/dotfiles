@@ -27,7 +27,7 @@ cd /tmp/
 rm -rf /tmp/keyd
 git clone https://github.com/rvaiya/keyd
 cd keyd
-git checkout v2.5.0
+git checkout v2.6.0
 sudo make uninstall && make && sudo make install
 mkdir -p /etc/keyd/
 sudo cp $DOTFILES_HOME/misc/keyd.conf /etc/keyd/default.conf
@@ -100,43 +100,8 @@ EOF
 
 # instlal app
 # flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo 
-# wechat: official arm64 AppImage sandboxed by firejail (not flatpak)
-# --private makes ~/Downloads/wechat the sandbox $HOME, so wechat only sees that folder
-# (chat data lands in ~/Downloads/wechat/xwechat_files; drop files there to send them)
-sudo dnf install -y firejail
-WECHAT_APPIMAGE=$HOME/Downloads/WeChatLinux_arm64.AppImage
-WECHAT_HOME=$HOME/Downloads/wechat
-mkdir -p $WECHAT_HOME
-if [ ! -f $WECHAT_APPIMAGE ]; then
-    # official download page: https://linux.weixin.qq.com
-    curl -fL -o $WECHAT_APPIMAGE https://dldir1v2.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage
-fi
-chmod +x $WECHAT_APPIMAGE
-if [ ! -f $WECHAT_HOME/wechat.png ]; then
-    (cd $(mktemp -d) && $WECHAT_APPIMAGE --appimage-extract wechat.png >/dev/null && cp squashfs-root/wechat.png $WECHAT_HOME/)
-fi
-mkdir -p ~/.local/share/applications
-cp $DOTFILES_HOME/linux/wechat.desktop ~/.local/share/applications/wechat.desktop
-update-desktop-database ~/.local/share/applications
-kbuildsycoca6  # KDE caches Exec lines; without this the menu keeps launching the old command
-# NO SCREENSHOTS for wechat. firejail's default profile leaves session D-Bus wide open, so the
-# desktop entry uses --dbus-user=filter: only notifications, tray (SNI; 4 is wechat's pid inside
-# the firejail pid namespace) and fcitx5 are allowed; org.freedesktop.portal.Desktop
-# (screenshot/screencast portal) and org.freedesktop.systemd1 (sandbox escape) are unreachable.
-# Belt and braces: also deny the screenshot portal for the "wechat" app id (from wechat.desktop).
-# To debug what it tries to reach: add --dbus-user.log --dbus-log=/tmp/wechat-dbus.log
-flatpak permission-set screenshot screenshot wechat no
-# X11 has no isolation: wechat shares the single XWayland server, so it can still see other X11
-# windows (Steam, wine, games). Clipboard: KWin only hands the clipboard to XWayland while an X11
-# window is focused, so wechat can't read it while you're in Wayland apps, but can whenever wechat
-# or any other X11 window (Steam...) is active. Kept on purpose: wechat is unusable without
-# clipboard (--x11=xephyr would isolate it). At least don't forward Wayland keystrokes to X11 apps.
-# Same as App Permissions > Legacy X11 App Support > "Never".
-kwriteconfig6 --file kwinrc --group Xwayland --key XwaylandEavesdrops None
-# HiDPI: wechat is X11-only (statically linked Qt xcb, no wayland), so let XWayland apps scale
-# themselves, otherwise KWin upscales a 1x bitmap and it's blurry. Don't set QT_SCALE_FACTOR on
-# top of this or it double-scales. Same as Display > Legacy X11 apps > "Apply scaling themselves".
-kwriteconfig6 --file kdeglobals --group KScreen --key XwaylandClientsScale true
+# wechat (see linux/installWechat.sh)
+$DOTFILES_HOME/linux/installWechat.sh
 sudo dnf install -y fcitx5 
 sudo dnf install -y fcitx5-autostart 
 sudo dnf install -y fcitx5-configtool 
@@ -252,3 +217,10 @@ cargo install tickrs
 sudo dnf install -y kitty python3-pyqt6-base
 mkdir -p ~/.config/autostart
 ln -sf $DOTFILES_HOME/linux/tickrs-tray/tickrs-tray.desktop ~/.config/autostart/tickrs-tray.desktop
+
+# KDE lock screen PIN (see linux/setupLockscreenPin.sh). Only asks once: skipped when a PIN is
+# already set or there's no terminal. Change it later by running the script directly.
+if [ ! -f /etc/security/lockpin.db ] && [ -t 0 ]; then
+    printf "Set up a KDE lock screen PIN? [y/N] "; read -r _ans  # no read -p: means something else in zsh
+    case $_ans in [yY]*) $DOTFILES_HOME/linux/setupLockscreenPin.sh ;; esac
+fi
