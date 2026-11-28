@@ -179,8 +179,15 @@ sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1
 sudo dnf swap -y ffmpeg-free ffmpeg --allowerasing
 sudo dnf update -y @multimedia --setopt="install_weak_deps=False" --exclude=PackageKit-gstreamer-plugin
 
-# uncheck [] meta key in system setings -> Shortcuts to disable launcher from meta key
-# keyboard -> key bindings -> capslock to be disabled
+# KDE global shortcuts (System Settings -> Shortcuts), incl. Meta key no longer opening the launcher.
+# Copied (not symlinked) since KDE rewrites this file. To update the saved copy after changing
+# shortcuts: cp ~/.config/kglobalshortcutsrc $DOTFILES_HOME/linux/kde/kglobalshortcutsrc
+# Takes effect after re-login.
+cp $DOTFILES_HOME/linux/kde/kglobalshortcutsrc ~/.config/kglobalshortcutsrc
+# keyboard: apple ansi model, capslock disabled
+kwriteconfig6 --file kxkbrc --group Layout --key Model applealu_ansi
+kwriteconfig6 --file kxkbrc --group Layout --key Options caps:none
+kwriteconfig6 --file kxkbrc --group Layout --key ResetOldOptions true
 # Legacy X11 App Support -> prohibit 
 # bluetooth
 sudo dnf install -y expect
