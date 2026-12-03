@@ -58,6 +58,8 @@ mamba install -y -c conda-forge dust
 mamba install -y -c conda-forge httpie
 mamba install -y -c conda-forge htop
 mamba install -y -c conda-forge pandoc
+# python apps in isolated venvs; PIPX_HOME/PIPX_BIN_DIR are set in bashscript/universal_init.sh
+mamba install -y -c conda-forge pipx
 
 # install dtrx
 pip install -y dtrx

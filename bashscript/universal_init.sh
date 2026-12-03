@@ -60,6 +60,10 @@ source "$HOME/.dotfiles/bashscript/function_definitions.sh"
 # adhoc
 export DOTFILE_LOCAL_PREFIX=$HOME/.dotfiles/.local
 export PATH=$DOTFILE_LOCAL_PREFIX/bin:${PATH}
+# pipx keeps its venvs and commands under .local (gitignored) instead of ~/.local
+export PIPX_HOME=$DOTFILE_LOCAL_PREFIX/lib/pipx
+export PIPX_BIN_DIR=$DOTFILE_LOCAL_PREFIX/bin
+export PIPX_MAN_DIR=$DOTFILE_LOCAL_PREFIX/share/man
 
 # conda
 installedConda=$(checkIfInstalled "$DOTFILE_LOCAL_PREFIX/lib/miniconda/bin/conda" installConda.sh --quiet)

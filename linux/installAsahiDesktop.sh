@@ -227,6 +227,22 @@ sudo dnf install -y kitty python3-pyqt6-base
 mkdir -p ~/.config/autostart
 ln -sf $DOTFILES_HOME/linux/tickrs-tray/tickrs-tray.desktop ~/.config/autostart/tickrs-tray.desktop
 
+# Dropbox client: maestral with its tray GUI, via pipx from installConda.sh
+export PIPX_HOME=$DOTFILES_HOME/.local/lib/pipx PIPX_BIN_DIR=$DOTFILES_HOME/.local/bin
+# system python + system PyQt6 (python3-pyqt6-base above): it goes through the KDE platform
+# theme, so the tray gets only an icon name that plasma recolors. pip's PyQt6 bundles its
+# own Qt, which also sends a pre-rendered pixmap, and plasma shows that pixmap as-is
+pipx install --python /usr/bin/python3 --system-site-packages 'maestral[gui]'
+# maestral 1.9.6 breaks with dropbox SDK >= 12.2 (request_json_string() got 'extra_headers')
+pipx runpip maestral install 'dropbox==12.0.2'
+mkdir -p ~/.local/share/applications
+ln -sf $DOTFILES_HOME/linux/maestral/maestral.desktop ~/.config/autostart/maestral.desktop
+ln -sf $DOTFILES_HOME/linux/maestral/maestral.desktop ~/.local/share/applications/maestral.desktop
+# symbolic tray icons so plasma recolors them on light/dark switch; maestral's own
+# fallback samples a screen pixel to pick white/black, which fails on wayland (always white)
+mkdir -p ~/.local/share/icons/hicolor/scalable/status
+ln -sf $DOTFILES_HOME/linux/maestral/icons/*.svg ~/.local/share/icons/hicolor/scalable/status/
+
 # KDE lock screen PIN (see linux/setupLockscreenPin.sh). Only asks once: skipped when a PIN is
 # already set or there's no terminal. Change it later by running the script directly.
 if [ ! -f /etc/security/lockpin.db ] && [ -t 0 ]; then

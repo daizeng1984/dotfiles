@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Maestral
+GenericName=Dropbox Client
+Comment=Sync your files with Dropbox (tray)
+Exec=sh -c "exec \\$HOME/.dotfiles/.local/bin/maestral gui"
+Icon=folder-dropbox
+Terminal=false
+Categories=Network;FileTransfer;
+X-KDE-autostart-after=panel
