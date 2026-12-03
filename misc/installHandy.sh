@@ -45,6 +45,8 @@ install_linux() {
     fi
     sudo udevadm control --reload-rules
     sudo udevadm trigger --name-match=uinput || true
+    # paste only after Option/Meta etc. are released, else apps get Meta+Shift+Insert (see wrapper)
+    sudo install -m 755 $DOTFILES_HOME/linux/dotool-wrapper.sh /usr/local/bin/dotool
 
     # start in the tray at login
     mkdir -p ~/.config/autostart
@@ -83,16 +85,20 @@ if ! echo "$MODEL_SHA256  $MODEL_PATH" | $SHA256 -c --status 2>/dev/null; then
     mv "$MODEL_PATH.partial" "$MODEL_PATH"
 fi
 
-# Settings: select the model, recognize Chinese, output simplified. Merged into Handy's store
+# Settings: select the model, recognize Chinese, output simplified, and on Linux hide the
+# recording overlay. Merged into Handy's store
 # (missing keys fall back to Handy's defaults). Handy rewrites the store on exit, so quit it first.
 if pgrep -x handy >/dev/null; then pkill -x handy; sleep 2; fi
-python3 - "$HANDY_DATA/settings_store.json" "$MODEL_ID" <<'EOF'
+python3 - "$HANDY_DATA/settings_store.json" "$MODEL_ID" "$(uname)" <<'EOF'
 import json, os, sys
-path, model = sys.argv[1], sys.argv[2]
+path, model, os_name = sys.argv[1:4]
 store = json.load(open(path)) if os.path.exists(path) else {}
 s = store.setdefault("settings", {})
 s.setdefault("settings_schema_version", 3)  # absent = pre-0.10 store, which would get migrated
 s.update(selected_model=model, selected_language="zh", chinese_script="simplified")
+if os_name == "Linux":
+    # recording overlay can take focus on KWin, then Shift+Insert pastes into the overlay
+    s["overlay_style"] = "none"
 s["spoken_languages"] = sorted(set(s.get("spoken_languages", [])) | {"zh", "en"})
 json.dump(store, open(path, "w"), indent=2)
 EOF
