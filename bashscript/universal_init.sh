@@ -112,8 +112,9 @@ if [ "$installedDircolors" = "1" ]; then
 fi
 
 if [ "$installedEza" = "1" ] ; then
-    alias la='ls -A'
-    alias l='ls -CF'
+    alias ls='eza -F'
+    alias la='eza -aF'
+    alias l='eza -F'
     alias ll='eza -alF -s newest'
 else
     alias ll='ls -ahlF'
