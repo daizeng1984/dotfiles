@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Handy: Toggle Transcription
+Comment=Start/stop Handy voice input (bound to Meta+H by misc/installHandy.sh)
+Exec=handy --toggle-transcription
+Icon=handy
+NoDisplay=true
+X-KDE-GlobalAccel-CommandShortcut=true

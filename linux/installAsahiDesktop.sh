@@ -184,6 +184,8 @@ sudo dnf update -y @multimedia --setopt="install_weak_deps=False" --exclude=Pack
 # shortcuts: cp ~/.config/kglobalshortcutsrc $DOTFILES_HOME/linux/kde/kglobalshortcutsrc
 # Takes effect after re-login.
 cp $DOTFILES_HOME/linux/kde/kglobalshortcutsrc ~/.config/kglobalshortcutsrc
+# Handy voice input (Meta+H), after the copy above since it adds its shortcut to that file
+$DOTFILES_HOME/misc/installHandy.sh
 # keyboard: apple ansi model, capslock disabled
 kwriteconfig6 --file kxkbrc --group Layout --key Model applealu_ansi
 kwriteconfig6 --file kxkbrc --group Layout --key Options caps:none

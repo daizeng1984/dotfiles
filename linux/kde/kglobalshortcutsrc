@@ -270,6 +270,9 @@ switch to next activity=none,none,Switch to Next Activity
 switch to previous activity=none,none,Switch to Previous Activity
 toggle do not disturb=none,none,Toggle do not disturb
 
+[services][handy-toggle.desktop]
+_launch=Meta+H
+
 [services][org.kde.krunner.desktop]
 _launch=Search\tAlt+F2\tMeta+S
 

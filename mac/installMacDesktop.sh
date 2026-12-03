@@ -14,6 +14,7 @@ brew install --cask kap
 brew install --cask alacritty
 brew install --cask orion # plugin: ublock origin, bitwarden
 brew install --cask turbo-boost-switcher # intel mac power
+$HOME/.dotfiles/misc/installHandy.sh # voice input
 brew install gnupg
 brew install pinentry-mac
 # gnupg
