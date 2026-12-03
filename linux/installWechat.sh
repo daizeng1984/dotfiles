@@ -19,7 +19,7 @@ if [ ! -f $WECHAT_HOME/wechat.png ]; then
     (cd $(mktemp -d) && $WECHAT_APPIMAGE --appimage-extract wechat.png >/dev/null && cp squashfs-root/wechat.png $WECHAT_HOME/)
 fi
 mkdir -p ~/.local/share/applications
-cp $DOTFILES_HOME/linux/wechat.desktop ~/.local/share/applications/wechat.desktop
+sed "s|@DOTFILES_HOME@|$DOTFILES_HOME|" $DOTFILES_HOME/linux/wechat.desktop > ~/.local/share/applications/wechat.desktop
 update-desktop-database ~/.local/share/applications
 kbuildsycoca6  # KDE caches Exec lines; without this the menu keeps launching the old command
 # Alt+Tab icon: wechat's X11 window sets no _NET_WM_ICON and no desktop-file hint, so KWin shows
@@ -37,8 +37,8 @@ kwriteconfig6 --file kwinrulesrc --group wechat --key wmclassmatch 1  # exact ma
 kwriteconfig6 --file kwinrulesrc --group wechat --key desktopfile wechat
 kwriteconfig6 --file kwinrulesrc --group wechat --key desktopfilerule 2  # force
 # NO SCREENSHOTS for wechat. firejail's default profile leaves session D-Bus wide open, so the
-# desktop entry uses --dbus-user=filter: only notifications, tray (SNI; 4 is wechat's pid inside
-# the firejail pid namespace) and fcitx5 are allowed; org.freedesktop.portal.Desktop
+# launcher (linux/wechat-launch.sh) uses --dbus-user=filter: only notifications, tray and fcitx5
+# are allowed. org.freedesktop.portal.Desktop
 # (screenshot/screencast portal) and org.freedesktop.systemd1 (sandbox escape) are unreachable.
 # Belt and braces: also deny the screenshot portal for the "wechat" app id (from wechat.desktop).
 # To debug what it tries to reach: add --dbus-user.log --dbus-log=/tmp/wechat-dbus.log
