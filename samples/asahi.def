@@ -35,3 +35,11 @@ alias open=xdg-open
 # before plasma OCR feature
 alias pbocr='wl-paste --type image/png | tesseract stdin stdout -l eng+chi_sim | wl-copy'
 
+
+# opencode inline ("classic", tmux-scrollback-friendly) mode; plain `opencode` = normal TUI.
+#   oci "first message" [flags]   -> opencode run -i [flags] "first message"   (e.g. oci "fix tests" -c)
+oci() {
+    [ -z "$1" ] && { echo 'usage: oci "first message" [opencode run flags]'; return 1; }
+    local msg="$1"; shift
+    command opencode run -i "$@" "$msg"
+}
