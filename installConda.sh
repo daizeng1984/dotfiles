@@ -26,6 +26,7 @@ mamba install -y -c conda-forge yarn
 
 # Tools
 mamba install -y -c conda-forge wget
+mamba install -y -c conda-forge curl
 mamba install -y -c conda-forge coreutils
 mamba install -y -c conda-forge tar
 mamba install -y -c conda-forge tree
@@ -37,7 +38,7 @@ git lfs install
 mamba install -y -c conda-forge zsh
 mamba install -y -c conda-forge direnv
 mamba install -y -c conda-forge neovim
-# mamba install -y -c conda-forge tmux after 3.6 this is broken
+mamba install -y -c conda-forge tmux # was broken at 3.6 (2026-03), 3.8 works with our config
 mamba install -y -c conda-forge vim
 # Fix https://github.com/conda-forge/tmux-feedstock/issues/12
 mamba install -y -c conda-forge ncurses

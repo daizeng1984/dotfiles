@@ -18,7 +18,13 @@ else
 SCRIPT_NAME="Miniforge3-${PLATFORM}-${ARCH}.sh"
 RETURN_DIR=$(pwd)
 cd /tmp
-curl -L "https://github.com/conda-forge/miniforge/releases/latest/download/${SCRIPT_NAME}" -o ${SCRIPT_NAME}
+MINIFORGE_URL="https://github.com/conda-forge/miniforge/releases/latest/download/${SCRIPT_NAME}"
+# fresh ubuntu ships wget but not curl
+if command -v curl >/dev/null; then
+    curl -L "$MINIFORGE_URL" -o ${SCRIPT_NAME}
+else
+    wget -O ${SCRIPT_NAME} "$MINIFORGE_URL"
+fi
 bash ./${SCRIPT_NAME} -b -u -p $HOME/.dotfiles/.local/lib/miniconda
 rm -rf ./${SCRIPT_NAME}
 cd $RETURN_DIR

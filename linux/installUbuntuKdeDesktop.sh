@@ -20,10 +20,10 @@ sudo apt update
 sudo apt install -y build-essential automake pkg-config git \
     libinput-dev libudev-dev libpng-dev \
     clang wl-clipboard kitty expect \
+    alacritty \
     pdftk-java sshfs \
     tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-tra tesseract-ocr-chi-sim tesseract-ocr-jpn \
     python3-pyqt6 qt6-tools-dev-tools
-# alacritty: already installed as a snap here; `sudo apt install alacritty` if you prefer the deb
 # wkhtmltopdf: not packaged in Ubuntu 26.04
 # font: Ubuntu Sans Mono already ships with Ubuntu (fonts-ubuntu)
 

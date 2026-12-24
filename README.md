@@ -27,6 +27,18 @@ For desktop:
 cd $HOME/.dotfiles/linux && source ./installLinuxDesktop.sh
 ```
 
+### Ubuntu (KDE Plasma)
+Fresh Ubuntu has `wget` but no `git`, so install that first, then the same conda setup as above:
+```sh
+sudo apt install -y git
+cd && git clone https://github.com/daizeng1984/dotfiles.git .dotfiles && cd .dotfiles && ./createSymlink.sh && source ~/.bashrc && source ./installConda.sh
+```
+Add this machine to `samples/var.def` (see [Different Profile](#different-profile-non-windows)), then for desktop (installs KDE Plasma if missing, plus alacritty, keyd, fcitx5/rime, ...):
+```sh
+cd $HOME/.dotfiles/linux && ./installUbuntuKdeDesktop.sh
+```
+If Plasma was just installed, log out, pick the "Plasma (Wayland)" session, and run the script again so the KDE settings apply.
+
 TODO: manually install tweak tool to disable capslock key
 TODO: install more desktop apps
 
