@@ -35,12 +35,12 @@ cd $HOME/.dotfiles/linux && source ./installLinuxDesktop.sh
 ```
 
 ### Ubuntu (KDE Plasma)
-Fresh Ubuntu has `wget` but no `git`, so install that first, then the same conda setup as above:
+Fresh Ubuntu has `wget` but no `git` (or `curl`), so install `git` first, then the same pixi setup as above:
 ```sh
 sudo apt install -y git
-cd && git clone https://github.com/daizeng1984/dotfiles.git .dotfiles && cd .dotfiles && ./createSymlink.sh && source ~/.bashrc && source ./installConda.sh
+cd && git clone https://github.com/daizeng1984/dotfiles.git .dotfiles && cd .dotfiles && ./createSymlink.sh && source ~/.bashrc && source ./installPixi.sh
 ```
-Add this machine to `samples/var.def` (see [Different Profile](#different-profile-non-windows)), then for desktop (installs KDE Plasma if missing, plus alacritty, keyd, fcitx5/rime, ...):
+It also installs Claude Code + opencode (npm), registers the machine (asks for its profile, default `linux-wayland.def`, see [Different Profile](#different-profile-non-windows)) and installs the nvim/tmux plugins. Then for desktop (installs KDE Plasma if missing, plus alacritty, keyd, fcitx5/rime, Handy, ...):
 ```sh
 cd $HOME/.dotfiles/linux && ./installUbuntuKdeDesktop.sh
 ```
@@ -97,11 +97,11 @@ cd ~
 ```
 
 ## Different Profile (Non-Windows)
-This is to customize shell script for different machine etc.. Register a name to `samples/var.def` with username `$(whoami)` and hostname `$(hostname)` and then customize the scripts. For example:
+This is to customize shell script for different machine etc.. `./registerMachine.sh` (run by `installPixi.sh` / `installConda.sh`) asks which `samples/*.def` profile and tmux color theme this machine uses (defaults: `mac.def`, `wsl.def` or `linux-wayland.def`) and adds a line for username `$(whoami)` and hostname `$(hostname)` to `samples/var.def`; commit it afterwards. The line looks like:
 ```sh
-__mapToDef '<your whoami output>' '<your hostname output>' 'macconda.def' 'homemac' 'reddust'
+__mapToDef '<your whoami output>' '<your hostname output>' 'mac.def' 'homemac' 'reddust'
 ```
-this would map current host and user to `macconda.def` scripts and `homemac` is for nix setup and should just leave it there. The `reddust` is to assign the tmux color theme.
+this would map current host and user to `mac.def` scripts and `homemac` is for nix setup and should just leave it there. The `reddust` is to assign the tmux color theme. The hostname matches by substring, so give the machine a distinctive name first.
 
 
 

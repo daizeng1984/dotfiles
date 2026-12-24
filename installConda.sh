@@ -68,5 +68,8 @@ mamba install -y -c conda-forge unzip
 mamba install -y -c conda-forge unrar
 mamba install -y -c conda-forge p7zip
 
+# which samples/*.def profile and tmux colors this machine loads (asks once, skips if registered)
+$HOME/.dotfiles/registerMachine.sh
+
 # Configs
 source $HOME/.dotfiles/minimal.sh

@@ -110,6 +110,8 @@ pkill kaccess; (setsid kaccess >/dev/null 2>&1 &)
 # Takes effect after re-login.
 [ -f ~/.config/kglobalshortcutsrc ] && cp ~/.config/kglobalshortcutsrc ~/.config/kglobalshortcutsrc.bak
 cp $DOTFILES_HOME/linux/kde/kglobalshortcutsrc ~/.config/kglobalshortcutsrc
+# Handy voice input (Meta+H), after the copy above since it adds its shortcut to that file
+$DOTFILES_HOME/misc/installHandy.sh
 # keyboard: capslock disabled (asahi also sets Model=applealu_ansi, not needed on a PC keyboard)
 kwriteconfig6 --file kxkbrc --group Layout --key Options caps:none
 kwriteconfig6 --file kxkbrc --group Layout --key ResetOldOptions true

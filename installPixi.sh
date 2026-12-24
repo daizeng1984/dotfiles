@@ -32,5 +32,11 @@ env $(env | sed -n 's/^\(CONDA_[A-Za-z0-9_]*\)=.*/-u \1/p') pixi global sync
 
 git lfs install --skip-repo
 
-# Configs
+# node CLIs, with pixi's npm into .local (same NPM_CONFIG_PREFIX as bashscript/universal_init.sh)
+NPM_CONFIG_PREFIX=$DOTFILE_LOCAL_PREFIX npm install -g @anthropic-ai/claude-code opencode-ai
+
+# which samples/*.def profile and tmux colors this machine loads (asks once, skips if registered)
+$DOTFILES_HOME/registerMachine.sh
+
+# Configs (also installs vim-plug + nvim plugins and tpm + tmux plugins)
 source $DOTFILES_HOME/minimal.sh
