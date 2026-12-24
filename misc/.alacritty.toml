@@ -10,6 +10,11 @@ key = "Insert"
 mods = "Control"
 
 [[keyboard.bindings]]
+chars = "\u001B\r"
+key = "Return"
+mods = "Shift"
+
+[[keyboard.bindings]]
 chars = "\u0013"
 key = "S"
 mods = "Command"
