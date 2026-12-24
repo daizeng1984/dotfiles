@@ -26,7 +26,9 @@ export PATH=$PIXI_HOME/bin:$PATH
 # global manifest lives in the repo, pixi reads it from $PIXI_HOME/manifests
 mkdir -p $PIXI_HOME/manifests
 ln -sfn $DOTFILES_HOME/pixi/pixi-global.toml $PIXI_HOME/manifests/pixi-global.toml
-pixi global sync
+# without CONDA_* vars: each exposed command bakes the activation it was created in, and an active
+# conda env (installPixi.sh is sourced from a shell with conda base on) ends up in every trampoline
+env $(env | sed -n 's/^\(CONDA_[A-Za-z0-9_]*\)=.*/-u \1/p') pixi global sync
 
 git lfs install --skip-repo
 

@@ -111,6 +111,15 @@ if [ -x "$PIXI_HOME/bin/pixi" ] ; then
     export UV_TOOL_BIN_DIR=$DOTFILE_LOCAL_PREFIX/bin
     export UV_PYTHON_INSTALL_DIR=$DOTFILE_LOCAL_PREFIX/lib/uv/python
     export UV_PYTHON_BIN_DIR=$DOTFILE_LOCAL_PREFIX/bin
+    # `pixi global install/sync/...` bakes the current activation into the commands it exposes:
+    # run it without the CONDA_* vars of conda base or a direnv env (same as installPixi.sh)
+    pixi() {
+        if [ "$1" = global ] ; then
+            env $(env | sed -n 's/^\(CONDA_[A-Za-z0-9_]*\)=.*/-u \1/p') "$PIXI_HOME/bin/pixi" "$@"
+        else
+            command pixi "$@"
+        fi
+    }
 fi
 
 # brew
