@@ -48,10 +48,15 @@ EOF
 filetype plugin indent on
 set omnifunc=syntaxcomplete#Complete
 
-" Add rtp
+" Add rtp. Keep nvim's own <prefix>/lib/nvim from the default rtp: it holds the bundled treesitter
+" parsers (markdown, lua, vim...), which the runtime ftplugins start since nvim 0.12
+let s:nvim_lib = filter(split(&runtimepath, ','), 'v:val =~# "/lib/nvim$"')
 set runtimepath=$XDG_CONFIG_HOME/nvim/runtime
 set runtimepath+=$HOME/.local/share/nvim/site
 set runtimepath+=$VIMRUNTIME
+for s:dir in s:nvim_lib
+    let &runtimepath .= ',' . s:dir
+endfor
 
 "Set textwidth to avoid auto wrapping (insert new line)
 set textwidth=0
