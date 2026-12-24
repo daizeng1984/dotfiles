@@ -7,9 +7,9 @@ source $HOME/.dotfiles/tmux/configTmux.sh
 # fzf
 [ -d ~/.fzf ] || git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
 # TODO: fzf recipe is not complete
-mkdir -p $HOME/.dotfiles/.local/lib/miniconda/share/fzf/plugin
+mkdir -p $HOME/.dotfiles/.local/share/fzf/plugin
 # -O overwrites on re-runs (-P would add fzf.vim.1, .2, ...)
-wget -q -O $HOME/.dotfiles/.local/lib/miniconda/share/fzf/plugin/fzf.vim https://raw.githubusercontent.com/junegunn/fzf/master/plugin/fzf.vim
+wget -q -O $HOME/.dotfiles/.local/share/fzf/plugin/fzf.vim https://raw.githubusercontent.com/junegunn/fzf/master/plugin/fzf.vim
 
 # gnupg (use x11 pinentry for https://github.com/jamessan/vim-gnupg/issues/32)
 mkdir -p ~/.gnupg && chmod 700 ~/.gnupg

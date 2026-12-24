@@ -1,3 +1,11 @@
+" Python provider (UltiSnips, coc-snippets): pixi's global python env, which has pynvim. Not a PATH
+" search: in a pixi project dir (or nvim started from a pixi tool like ranger) python3 is that env's,
+" without pynvim, and conda base's python no longer backs it up
+let s:pixi_python = (empty($PIXI_HOME) ? expand('~/.dotfiles/.local/pixi') : $PIXI_HOME) . '/envs/python/bin/python3'
+if has('nvim') && executable(s:pixi_python)
+    let g:python3_host_prog = s:pixi_python
+endif
+
 " They said this is not necessary in neovim
 set backspace=indent,eol,start
 set nocp
