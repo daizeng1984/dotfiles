@@ -22,6 +22,13 @@ Should be good out of box for most distros. Just need something providing: `git`
 cd && git clone https://github.com/daizeng1984/dotfiles.git .dotfiles && cd .dotfiles && ./createSymlink.sh && source ~/.bashrc && source ./installConda.sh
 ```
 
+### Pixi (migrating from conda)
+Same CLI tools, but declared in `pixi/pixi-global.toml` and each in its own env (`pixi global`), under `~/.dotfiles/.local/pixi`. It comes before conda in `PATH`, conda keeps working as a fallback:
+```sh
+cd && git clone https://github.com/daizeng1984/dotfiles.git .dotfiles && cd .dotfiles && ./createSymlink.sh && source ~/.bashrc && source ./installPixi.sh
+```
+Add or remove a tool with `pixi global install <pkg>` / `pixi global uninstall <pkg>` (both edit `pixi/pixi-global.toml`, commit it), restore everything with `pixi global sync`. PyPI-only CLI tools: `uv tool install <pkg>`. Projects: `deploypixi` (imports `environment.yml` if present) writes `use pixi` to `.envrc`.
+
 For desktop:
 ```sh
 cd $HOME/.dotfiles/linux && source ./installLinuxDesktop.sh

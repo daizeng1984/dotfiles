@@ -63,7 +63,7 @@ mamba install -y -c conda-forge pandoc
 mamba install -y -c conda-forge pipx
 
 # install dtrx
-pip install -y dtrx
+mamba install -y -c conda-forge dtrx
 mamba install -y -c conda-forge unzip
 mamba install -y -c conda-forge unrar
 mamba install -y -c conda-forge p7zip

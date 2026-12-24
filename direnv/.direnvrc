@@ -16,3 +16,13 @@ use_conda() {
     exit 1;
   fi;
 }
+
+# `use pixi` in .envrc: activate the pixi.toml project (default env, or the one named) in this dir
+use_pixi() {
+  watch_file pixi.toml pixi.lock
+  if [ -n "$1" ]; then
+    eval "$(pixi shell-hook --environment "$1")"
+  else
+    eval "$(pixi shell-hook)"
+  fi
+}

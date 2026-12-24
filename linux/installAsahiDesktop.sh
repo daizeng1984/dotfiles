@@ -28,7 +28,8 @@ rm -rf /tmp/keyd
 git clone https://github.com/rvaiya/keyd
 cd keyd
 git checkout v2.6.0
-sudo make uninstall && make && sudo make install
+sudo make uninstall 2>/dev/null || true   # fails on first install, that's fine
+make && sudo make install
 mkdir -p /etc/keyd/
 sudo cp $DOTFILES_HOME/misc/keyd.conf /etc/keyd/default.conf
 sudo systemctl enable keyd && sudo systemctl restart keyd
@@ -217,7 +218,8 @@ pkill kaccess; kaccess &
 
 cd $_PWD
 
-mamba install -y -c conda-forge rust
+# rust comes from pixi/pixi-global.toml when installPixi.sh was used
+command -v pixi >/dev/null && pixi global install rust || mamba install -y -c conda-forge rust
 cargo install claude-history
 cargo install tickrs
 # tickrs tray popup (KDE): autostart the tray icon

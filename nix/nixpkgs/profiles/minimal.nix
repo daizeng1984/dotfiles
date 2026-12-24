@@ -34,7 +34,6 @@ in
     duf
     dust
     ranger
-    du-dust
     tealdeer
     hyperfine
     grex

@@ -1,4 +1,5 @@
-export NODE_PATH="${DOTFILE_LOCAL_PREFIX}/lib/miniconda/lib/node_modules"
+# npm -g goes to .local with pixi (NPM_CONFIG_PREFIX), older globals are still in conda base
+export NODE_PATH="${DOTFILE_LOCAL_PREFIX}/lib/node_modules:${DOTFILE_LOCAL_PREFIX}/lib/miniconda/lib/node_modules"
 
 # Python managed by conda, we can activate our python environment
 # source activate webdev

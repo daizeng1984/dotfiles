@@ -65,6 +65,19 @@ export PIPX_HOME=$DOTFILE_LOCAL_PREFIX/lib/pipx
 export PIPX_BIN_DIR=$DOTFILE_LOCAL_PREFIX/bin
 export PIPX_MAN_DIR=$DOTFILE_LOCAL_PREFIX/share/man
 
+# pixi trampolines ($PIXI_HOME/bin/*) hand their env's activation (CONDA_PREFIX, CONDA_SHLVL, env
+# bin dir first in PATH) to everything they start, e.g. tmux -> every pane's shell. Drop it before
+# conda sets up, or `conda deactivate` below crashes on the foreign CONDA_PREFIX.
+if [ -n "$PIXI_HOME" ] ; then
+    case "$CONDA_PREFIX" in
+        "$PIXI_HOME"/envs/*)
+            unset CONDA_PREFIX CONDA_SHLVL CONDA_DEFAULT_ENV CONDA_PROMPT_MODIFIER
+            unset $(env | sed -n 's/^\(CONDA_ENV_SHLVL_[0-9]*_[A-Za-z_]*\)=.*/\1/p')
+            ;;
+    esac
+    PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -v "^$PIXI_HOME/envs/" | paste -sd: -)
+fi
+
 # conda
 installedConda=$(checkIfInstalled "$DOTFILE_LOCAL_PREFIX/lib/miniconda/bin/conda" installConda.sh --quiet)
 if [ "$installedConda" = "1" ] ; then
@@ -83,6 +96,21 @@ if [ "$installedConda" = "1" ] ; then
     conda deactivate
     conda activate
     export MAMBA_ROOT_PREFIX="$DOTFILE_LOCAL_PREFIX/lib/miniconda"
+fi
+
+# pixi global tools (pixi/pixi-global.toml), installed by installPixi.sh. Must come after the
+# conda block: `conda activate` above puts conda base first again, pixi should win over it.
+# Conda stays as a fallback for now; activated conda/direnv envs still take precedence.
+export PIXI_HOME=$DOTFILE_LOCAL_PREFIX/pixi
+if [ -x "$PIXI_HOME/bin/pixi" ] ; then
+    export PATH=$PIXI_HOME/bin:$PATH
+    # pixi's node lives in its own env, so `npm -g` would put commands outside PATH: use .local
+    export NPM_CONFIG_PREFIX=$DOTFILE_LOCAL_PREFIX
+    # uv tools / pythons under .local too, same as pipx above
+    export UV_TOOL_DIR=$DOTFILE_LOCAL_PREFIX/lib/uv/tools
+    export UV_TOOL_BIN_DIR=$DOTFILE_LOCAL_PREFIX/bin
+    export UV_PYTHON_INSTALL_DIR=$DOTFILE_LOCAL_PREFIX/lib/uv/python
+    export UV_PYTHON_BIN_DIR=$DOTFILE_LOCAL_PREFIX/bin
 fi
 
 # brew

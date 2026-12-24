@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Ubuntu (26.04) + KDE Plasma (Wayland) desktop setup, adapted from installAsahiDesktop.sh.
 # Desktop PC: no trackpad fixes (titdb / keyd libinput quirk), no asahi bt fix, no wechat.
-# Run after createSymlink.sh + installConda.sh. Needs sudo.
+# Run after createSymlink.sh + installPixi.sh (or installConda.sh). Needs sudo.
 DOTFILES_HOME=${DOTFILES_HOME:-$HOME/.dotfiles}
-export PATH=$DOTFILES_HOME/.local/lib/miniconda/bin:$HOME/.cargo/bin:$PATH
+export PATH=$DOTFILES_HOME/.local/pixi/bin:$DOTFILES_HOME/.local/lib/miniconda/bin:$HOME/.cargo/bin:$PATH
 _PWD=$(pwd)
 
 sudo -v || exit 1
@@ -23,7 +23,8 @@ sudo apt install -y build-essential automake pkg-config git \
     alacritty \
     pdftk-java sshfs \
     tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-tra tesseract-ocr-chi-sim tesseract-ocr-jpn \
-    python3-pyqt6 qt6-tools-dev-tools
+    python3-pyqt6 qt6-tools-dev-tools \
+    python3-gdbm   # dbm.gnu for setupLockscreenPin.sh, not in ubuntu's stock python3
 # wkhtmltopdf: not packaged in Ubuntu 26.04
 # font: Ubuntu Sans Mono already ships with Ubuntu (fonts-ubuntu)
 
@@ -116,7 +117,8 @@ kwriteconfig6 --file kxkbrc --group Layout --key ResetOldOptions true
 cd $_PWD
 
 # rust + cargo tools
-mamba install -y -c conda-forge rust
+# rust comes from pixi/pixi-global.toml when installPixi.sh was used
+command -v pixi >/dev/null && pixi global install rust || mamba install -y -c conda-forge rust
 cargo install claude-history
 cargo install tickrs
 # tickrs tray popup autostart (kitty + python3-pyqt6 installed above)

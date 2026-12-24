@@ -1,0 +1,206 @@
+version = 1
+
+[envs.wget]
+channels = ["conda-forge"]
+dependencies = { wget = "*" }
+exposed = { wget = "wget" }
+
+[envs.curl]
+channels = ["conda-forge"]
+dependencies = { curl = "*" }
+exposed = { curl = "curl" }
+
+[envs.coreutils]
+channels = ["conda-forge"]
+dependencies = { coreutils = "*" }
+exposed = { "[" = "[", b2sum = "b2sum", base32 = "base32", base64 = "base64", basename = "basename", basenc = "basenc", cat = "cat", chgrp = "chgrp", chmod = "chmod", chown = "chown", chroot = "chroot", cksum = "cksum", comm = "comm", cp = "cp", csplit = "csplit", cut = "cut", date = "date", dd = "dd", df = "df", dir = "dir", dircolors = "dircolors", dirname = "dirname", du = "du", echo = "echo", env = "env", expand = "expand", expr = "expr", factor = "factor", false = "false", fmt = "fmt", fold = "fold", groups = "groups", head = "head", hostid = "hostid", id = "id", install = "install", join = "join", link = "link", ln = "ln", logname = "logname", ls = "ls", md5sum = "md5sum", mkdir = "mkdir", mkfifo = "mkfifo", mknod = "mknod", mktemp = "mktemp", mv = "mv", nice = "nice", nl = "nl", nohup = "nohup", nproc = "nproc", numfmt = "numfmt", od = "od", paste = "paste", pathchk = "pathchk", pinky = "pinky", pr = "pr", printenv = "printenv", printf = "printf", ptx = "ptx", pwd = "pwd", readlink = "readlink", realpath = "realpath", rm = "rm", rmdir = "rmdir", seq = "seq", sha1sum = "sha1sum", sha224sum = "sha224sum", sha256sum = "sha256sum", sha384sum = "sha384sum", sha512sum = "sha512sum", shred = "shred", shuf = "shuf", sleep = "sleep", sort = "sort", split = "split", stat = "stat", stdbuf = "stdbuf", stty = "stty", sum = "sum", sync = "sync", tac = "tac", tail = "tail", tee = "tee", test = "test", timeout = "timeout", touch = "touch", tr = "tr", true = "true", truncate = "truncate", tsort = "tsort", tty = "tty", uname = "uname", unexpand = "unexpand", uniq = "uniq", unlink = "unlink", users = "users", vdir = "vdir", wc = "wc", who = "who", whoami = "whoami", yes = "yes" }
+
+[envs.tar]
+channels = ["conda-forge"]
+dependencies = { tar = "*" }
+exposed = { tar = "tar" }
+
+[envs.tree]
+channels = ["conda-forge"]
+dependencies = { tree = "*" }
+exposed = { tree = "tree" }
+
+[envs.sed]
+channels = ["conda-forge"]
+dependencies = { sed = "*" }
+exposed = { sed = "sed" }
+
+[envs.findutils]
+channels = ["conda-forge"]
+dependencies = { findutils = "*" }
+exposed = { find = "find", locate = "locate", updatedb = "updatedb", xargs = "xargs" }
+
+[envs.git]
+channels = ["conda-forge"]
+dependencies = { git = "*" }
+exposed = { git = "git", git-cvsserver = "git-cvsserver", git-receive-pack = "git-receive-pack", git-shell = "git-shell", git-upload-archive = "git-upload-archive", git-upload-pack = "git-upload-pack", gitk = "gitk", scalar = "scalar" }
+
+[envs.git-lfs]
+channels = ["conda-forge"]
+dependencies = { git-lfs = "*" }
+exposed = { git-lfs = "git-lfs" }
+
+[envs.zsh]
+channels = ["conda-forge"]
+dependencies = { zsh = "*" }
+exposed = { zsh = "zsh", "zsh-5.9.3" = "zsh-5.9.3" }
+
+[envs.direnv]
+channels = ["conda-forge"]
+dependencies = { direnv = "*" }
+exposed = { direnv = "direnv" }
+
+[envs.vim]
+channels = ["conda-forge"]
+dependencies = { vim = "*" }
+exposed = { ex = "ex", rview = "rview", rvim = "rvim", view = "view", vim = "vim", vimdiff = "vimdiff", vimtutor = "vimtutor", xxd = "xxd" }
+
+[envs.nvim]
+channels = ["conda-forge"]
+dependencies = { nvim = "*" }
+exposed = { nvim = "nvim" }
+
+[envs.fzf]
+channels = ["conda-forge"]
+dependencies = { fzf = "*" }
+exposed = { fzf = "fzf" }
+
+[envs.rsync]
+channels = ["conda-forge"]
+dependencies = { rsync = "*" }
+exposed = { rsync = "rsync", rsync-ssl = "rsync-ssl" }
+
+[envs.trash-cli]
+channels = ["conda-forge"]
+dependencies = { trash-cli = "*" }
+exposed = { trash = "trash", trash-empty = "trash-empty", trash-list = "trash-list", trash-put = "trash-put", trash-restore = "trash-restore", trash-rm = "trash-rm" }
+
+[envs.ripgrep]
+channels = ["conda-forge"]
+dependencies = { ripgrep = "*" }
+exposed = { rg = "rg" }
+
+[envs.the_silver_searcher]
+channels = ["conda-forge"]
+dependencies = { the_silver_searcher = "*" }
+exposed = { ag = "ag" }
+
+[envs.jq]
+channels = ["conda-forge"]
+dependencies = { jq = "*" }
+exposed = { jq = "jq" }
+
+[envs.zoxide]
+channels = ["conda-forge"]
+dependencies = { zoxide = "*" }
+exposed = { zoxide = "zoxide" }
+
+[envs.fd-find]
+channels = ["conda-forge"]
+dependencies = { fd-find = "*" }
+exposed = { fd = "fd" }
+
+[envs.patool]
+channels = ["conda-forge"]
+dependencies = { patool = "*" }
+exposed = { patool = "patool" }
+
+[envs.eza]
+channels = ["conda-forge"]
+dependencies = { eza = "*" }
+exposed = { eza = "eza" }
+
+[envs.bat]
+channels = ["conda-forge"]
+dependencies = { bat = "*" }
+exposed = { bat = "bat" }
+
+[envs.dust]
+channels = ["conda-forge"]
+dependencies = { dust = "*" }
+exposed = { dust = "dust" }
+
+[envs.httpie]
+channels = ["conda-forge"]
+dependencies = { httpie = "*" }
+exposed = { http = "http", httpie = "httpie", https = "https" }
+
+[envs.htop]
+channels = ["conda-forge"]
+dependencies = { htop = "*" }
+exposed = { htop = "htop" }
+
+[envs.pandoc]
+channels = ["conda-forge"]
+dependencies = { pandoc = "*" }
+exposed = { pandoc = "pandoc", pandoc-lua = "pandoc-lua", pandoc-server = "pandoc-server" }
+
+[envs.unzip]
+channels = ["conda-forge"]
+dependencies = { unzip = "*" }
+exposed = { funzip = "funzip", unzip = "unzip", unzipsfx = "unzipsfx", zipgrep = "zipgrep", zipinfo = "zipinfo" }
+
+[envs.p7zip]
+channels = ["conda-forge"]
+dependencies = { p7zip = "*" }
+exposed = { 7z = "7z", 7za = "7za", 7zr = "7zr" }
+
+[envs.libunrar]
+channels = ["conda-forge"]
+dependencies = { libunrar = "*" }
+exposed = { unrar = "unrar" }
+
+[envs.dtrx]
+channels = ["conda-forge"]
+dependencies = { dtrx = "*" }
+exposed = { dtrx = "dtrx" }
+
+[envs.nodejs]
+channels = ["conda-forge"]
+dependencies = { nodejs = "*" }
+exposed = { node = "node", npm = "npm", npx = "npx" }
+
+[envs.yarn]
+channels = ["conda-forge"]
+dependencies = { yarn = "*" }
+exposed = { yarn = "yarn"}
+
+[envs.uv]
+channels = ["conda-forge"]
+dependencies = { uv = "*" }
+exposed = { uv = "uv", uvx = "uvx" }
+
+[envs.pipx]
+channels = ["conda-forge"]
+dependencies = { pipx = "*" }
+exposed = { pipx = "pipx" }
+
+[envs.tmux]
+channels = ["conda-forge"]
+dependencies = { tmux = "*", ncurses = "*" }
+exposed = { tmux = "tmux" }
+
+[envs.python]
+channels = ["conda-forge"]
+dependencies = { python = "*", pynvim = "*" }
+exposed = { idle3 = "idle3", "idle3.15" = "idle3.15", pydoc = "pydoc", pydoc3 = "pydoc3", "pydoc3.15" = "pydoc3.15", python = "python", python3 = "python3", python3-config = "python3-config", "python3.15" = "python3.15", "python3.15-config" = "python3.15-config" }
+
+[envs.ranger-fm]
+channels = ["conda-forge"]
+dependencies = { ranger-fm = "*", standard-imghdr = "*" }
+exposed = { ranger = "ranger", rifle = "rifle" }
+
+[envs.rust]
+channels = ["conda-forge"]
+dependencies = { rust = "*" }
+exposed = { cargo = "cargo", cargo-clippy = "cargo-clippy", cargo-fmt = "cargo-fmt", clippy-driver = "clippy-driver", rust-gdb = "rust-gdb", rust-gdbgui = "rust-gdbgui", rust-lldb = "rust-lldb", rustc = "rustc", rustdoc = "rustdoc", rustfmt = "rustfmt" }
+
+[envs.cpp]
+channels = ["conda-forge"]
+dependencies = { cmake = "*", clangdev = "*" }
+exposed = { ccmake = "ccmake", cmake = "cmake", cpack = "cpack", ctest = "ctest", clang = "clang", "clang++" = "clang++", clang-cpp = "clang-cpp", clangd = "clangd", clang-format = "clang-format", clang-tidy = "clang-tidy", git-clang-format = "git-clang-format", run-clang-tidy = "run-clang-tidy" }
