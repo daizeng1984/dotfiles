@@ -10,9 +10,37 @@ sudo -v || exit 1
 
 # KDE Plasma (skip if already installed). On a fresh install, log out and pick the
 # "Plasma (Wayland)" session, then re-run this script so the KDE settings below apply.
+# NVIDIA (e.g. Acer Predator PH16, worst in discrete-only/MUX mode where the panel hangs off the
+# NVIDIA GPU): SDDM's login screen stays black there while Plasma (Wayland) itself runs fine, so
+# keep Ubuntu's gdm3 as the login screen and pick "Plasma (Wayland)" in its session menu
+HAS_NVIDIA=
+lspci | grep -iE 'vga|3d' | grep -qi nvidia && HAS_NVIDIA=1
 if ! command -v plasmashell >/dev/null; then
     sudo apt update
-    sudo apt install -y kde-plasma-desktop   # minimal; use kubuntu-desktop for the full Kubuntu set
+    if [ -n "$HAS_NVIDIA" ] && [ -x /usr/sbin/gdm3 ]; then
+        # answer sddm's "default display manager?" question with gdm3 up front
+        echo "gdm3 shared/default-x-display-manager select gdm3" | sudo debconf-set-selections
+        sudo DEBIAN_FRONTEND=noninteractive apt install -y kde-plasma-desktop
+    else
+        sudo apt install -y kde-plasma-desktop   # minimal; use kubuntu-desktop for the full Kubuntu set
+    fi
+fi
+
+# NVIDIA: proprietary driver, nvidia-drm modeset for Wayland, gdm3 as the login screen
+if [ -n "$HAS_NVIDIA" ]; then
+    sudo ubuntu-drivers install
+    if mokutil --sb-state 2>/dev/null | grep -qi enabled; then
+        echo "Secure Boot is on: on the next reboot pick 'Enroll MOK' in the blue MOK screen (with the"
+        echo "password the driver install asked for), or the NVIDIA driver won't load -> black screen."
+    fi
+    if ! grep -q 'nvidia-drm.modeset=1' /etc/default/grub; then
+        sudo sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT="\(.*\)"/GRUB_CMDLINE_LINUX_DEFAULT="\1 nvidia-drm.modeset=1 nvidia-drm.fbdev=1"/' /etc/default/grub
+        sudo update-grub
+    fi
+    if [ -x /usr/sbin/gdm3 ] && [ "$(cat /etc/X11/default-display-manager 2>/dev/null)" != /usr/sbin/gdm3 ]; then
+        echo /usr/sbin/gdm3 | sudo tee /etc/X11/default-display-manager >/dev/null
+        sudo systemctl enable --force gdm3   # repoints display-manager.service away from sddm
+    fi
 fi
 
 # build essentials + apps (fedora list mapped to apt names)
