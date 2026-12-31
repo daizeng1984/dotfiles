@@ -7,10 +7,22 @@ if [ "$DOTFILES_SYSTEM_NAME" = "darwin" ]; then
 fi
 
 export TERM=xterm-256color
-export HISTFILE=$HOME/.zsh_history
-export HISTSIZE=10000000
-export SAVEHIST=10000000
-export HISTTIMEFORMAT="";
+# Each shell keeps its own history file, and the vars are not exported: a shared, exported
+# HISTFILE made bash write its "#<timestamp>" lines into .zsh_history (zsh then lists them
+# as commands), and a bash started from zsh (or the other way) wrote into the other's file
+unset HISTFILE HISTTIMEFORMAT
+HISTSIZE=10000000
+SAVEHIST=10000000
+if [ "$DOTFILES_SHELL_TYPE" = "bash" ]; then
+    HISTFILE=$HOME/.bash_history
+    HISTFILESIZE=$HISTSIZE
+    HISTTIMEFORMAT=""
+    # like zsh's INC_APPEND_HISTORY: append each command right away, never overwrite the file
+    shopt -s histappend
+    case ";$PROMPT_COMMAND;" in *";history -a;"*) ;; *) PROMPT_COMMAND="history -a${PROMPT_COMMAND:+;$PROMPT_COMMAND}" ;; esac
+else
+    HISTFILE=$HOME/.zsh_history
+fi
 # This bashrc load the universal setup for bash
 # enable color in terminal
 export CLICOLOR=1

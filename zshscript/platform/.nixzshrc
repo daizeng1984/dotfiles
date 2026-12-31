@@ -14,6 +14,16 @@ DOTFILES_SHELL_TYPE=zsh
 
 # Key binding
 bindkey -v
+# Ctrl+R: pull in commands other shells (tmux panes) wrote to $HISTFILE since this one started
+# (INC_APPEND_HISTORY below writes them right away), then run fzf's history search. Up-arrow
+# stays per-shell until Ctrl+R is used
+if (( $+widgets[fzf-history-widget] )); then
+    _fzf_history_all_shells() { fc -RI; zle fzf-history-widget }
+    zle -N _fzf_history_all_shells
+    bindkey -M emacs '^R' _fzf_history_all_shells
+    bindkey -M viins '^R' _fzf_history_all_shells
+    bindkey -M vicmd '^R' _fzf_history_all_shells
+fi
 bindkey "^f" forward-word
 bindkey "^b" backward-word
 bindkey '^p' up-history
@@ -83,7 +93,9 @@ setopt prompt_subst
 
 # setopt BANG_HIST                 # Treat the '!' character specially during expansion.
 # setopt EXTENDED_HISTORY          # Write the history file in the ":start:elapsed;command" format.
-# setopt INC_APPEND_HISTORY        # Write to the history file immediately, not when the shell exits.
+# Write each command to the history file right away, not when the shell exits: a shell that is
+# TERM/KILLed (reboot or logout with tmux panes open, a crash) never exits cleanly and lost it all
+setopt INC_APPEND_HISTORY
 # setopt SHARE_HISTORY             # Share history between all sessions.
 # setopt HIST_EXPIRE_DUPS_FIRST    # Expire duplicate entries first when trimming history.
 setopt HIST_IGNORE_DUPS          # Don't record an entry that was just recorded again.
