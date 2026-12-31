@@ -30,8 +30,9 @@ set magic " for regular expressions
 set autoread
 " set pastetoggle=<F3>
 set conceallevel=1
-" clipboard will be set as OSC52
+" clipboard will be set as OSC52 (nvim only: vim has no :lua / vim.ui.clipboard)
 " set clipboard=unnamedplus
+if has('nvim')
 lua <<EOF
 -- Force OSC 52 as the clipboard
 vim.g.clipboard = {
@@ -51,6 +52,7 @@ vim.g.clipboard = {
 -- registers. Use <C-c> (see keys.vimrc) to explicitly copy to the "+ register.
 vim.opt.clipboard = ''
 EOF
+endif
 
 " set completeopt=longest,menuone,preview
 filetype plugin indent on
@@ -92,6 +94,11 @@ else
   set backup
 endif
 set undodir=$HOME/.config/nvim/undodir
+" vim and nvim undo files are incompatible (E824 when vim opens a file nvim edited): give vim its own
+if !has('nvim')
+    set undodir=$HOME/.config/nvim/undodir-vim
+    call mkdir(&undodir, 'p')
+endif
 set undofile
 set undolevels=100
 set undoreload=1000

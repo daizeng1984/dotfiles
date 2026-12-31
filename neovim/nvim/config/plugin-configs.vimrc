@@ -296,8 +296,8 @@ let g:slime_default_config = {
             \ 'target_pane': '{top-right}' }
 let g:slime_dont_ask_default = 1
 
-" Claude plugin
-if has_key(g:plugs, 'claudecode.nvim')
+" Claude plugin (nvim only)
+if has('nvim') && has_key(g:plugs, 'claudecode.nvim')
 lua << EOF
 require("claudecode").setup({
 terminal_cmd = "claude --dangerously-skip-permissions",
