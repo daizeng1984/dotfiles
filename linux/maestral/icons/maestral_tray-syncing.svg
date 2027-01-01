@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
-<style id="current-color-scheme" type="text/css">.ColorScheme-Text { color:#232629; }</style>
-<g class="ColorScheme-Text" fill="currentColor">
+<g fill="#7CC4FA">
 <path d="M138.3,295l-29-1.4c3.4-68,27.1-117.5,70.6-147l1.9-1.3l16.2-4.7l8,27.9l-11.7,3.4c-16.7,11.8-29.9,27.7-39.1,47.1
 	C145.5,239.7,139.8,265.3,138.3,295z"/>
 <polygon points="202.9,209.8 290.7,128.9 173.3,107.2 "/>

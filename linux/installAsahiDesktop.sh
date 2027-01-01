@@ -225,24 +225,25 @@ cargo install tickrs
 # tickrs tray popup (KDE): autostart the tray icon
 # needs kitty (quick-access-terminal kitten), PyQt6 for system python, and tickrs
 # itself (nix programs.nix or `cargo install tickrs`)
-sudo dnf install -y kitty python3-pyqt6-base
+sudo dnf install -y kitty
 mkdir -p ~/.config/autostart
 ln -sf $DOTFILES_HOME/linux/tickrs-tray/tickrs-tray.desktop ~/.config/autostart/tickrs-tray.desktop
 
-# Dropbox client: maestral with its tray GUI, via pipx from installConda.sh
+# Dropbox client: maestral with its tray GUI. pipx venv on the pixi env "maestral"
+# (pixi/pixi-global.toml, python pinned there), not /usr/bin/python3: a Fedora upgrade that
+# bumps python (3.14 -> 3.15) left the old venv without its packages. PyQt6 comes from PyPI
 export PIPX_HOME=$DOTFILES_HOME/.local/lib/pipx PIPX_BIN_DIR=$DOTFILES_HOME/.local/bin
-# system python + system PyQt6 (python3-pyqt6-base above): it goes through the KDE platform
-# theme, so the tray gets only an icon name that plasma recolors. pip's PyQt6 bundles its
-# own Qt, which also sends a pre-rendered pixmap, and plasma shows that pixmap as-is
-pipx install --python /usr/bin/python3 --system-site-packages 'maestral[gui]'
-# maestral 1.9.6 breaks with dropbox SDK >= 12.2 (request_json_string() got 'extra_headers')
-pipx runpip maestral install 'dropbox==12.0.2'
+pipx install --python $DOTFILES_HOME/.local/pixi/envs/maestral/bin/python 'maestral[gui]'
+# maestral 1.9.6 breaks with dropbox SDK >= 12.2.2 (request_json_string() got 'extra_headers').
+# inject, not runpip: pipx remembers injected packages across reinstall / reinstall-all
+pipx inject --force maestral 'dropbox==12.2.1'
 mkdir -p ~/.local/share/applications
 ln -sf $DOTFILES_HOME/linux/maestral/maestral.desktop ~/.config/autostart/maestral.desktop
 ln -sf $DOTFILES_HOME/linux/maestral/maestral.desktop ~/.local/share/applications/maestral.desktop
-# symbolic tray icons so plasma recolors them on light/dark switch; maestral's own
-# fallback samples a screen pixel to pick white/black, which fails on wayland (always white)
+# fixed light blue tray icons (not -symbolic, so plasma doesn't recolor them); without themed
+# icons maestral samples a screen pixel to pick white/black, which fails on wayland (always white)
 mkdir -p ~/.local/share/icons/hicolor/scalable/status
+rm -f ~/.local/share/icons/hicolor/scalable/status/maestral_tray-*-symbolic.svg
 ln -sf $DOTFILES_HOME/linux/maestral/icons/*.svg ~/.local/share/icons/hicolor/scalable/status/
 
 # KDE lock screen PIN (see linux/setupLockscreenPin.sh). Only asks once: skipped when a PIN is

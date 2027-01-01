@@ -200,6 +200,14 @@ channels = ["conda-forge"]
 dependencies = { rust = "*" }
 exposed = { cargo = "cargo", cargo-clippy = "cargo-clippy", cargo-fmt = "cargo-fmt", clippy-driver = "clippy-driver", rust-gdb = "rust-gdb", rust-gdbgui = "rust-gdbgui", rust-lldb = "rust-lldb", rustc = "rustc", rustdoc = "rustdoc", rustfmt = "rustfmt" }
 
+# Python for maestral (Dropbox client, linux/installAsahiDesktop.sh): maestral[gui] (with PyPI's
+# PyQt6) goes into a pipx venv on this python, since conda-forge's maestral is an ancient 0.5.2.
+# Pinned here so a Fedora python upgrade (3.14 -> 3.15) can't break the venv anymore
+[envs.maestral]
+channels = ["conda-forge"]
+dependencies = { python = "3.14.*" }
+exposed = { maestral-python = "python" }
+
 [envs.cpp]
 channels = ["conda-forge"]
 dependencies = { cmake = "*", clangdev = "*" }
