@@ -1,6 +1,6 @@
 -- nvim config of the sticky note, used instead of neovim/nvim (see toggle.sh): no plugins, so it
 -- opens instantly. Saves by itself. Keys on top of normal vim:
---   q          hide the note (same as Meta+N / tray icon); macros are on Q instead
+--   q          hide the note (Meta+N shows it again); macros are on Q instead
 --   <Space>    task on/off: text -> [ ] -> [x] -> [ ] (visual: all selected lines)
 --   o O <CR>   on a task, start the next one (<CR> on an empty task ends the list)
 --   >> <<      indent subtask
@@ -175,7 +175,7 @@ end
 map("n", "q", function()
   save()
   if vim.env.STICKY_NOTE_TOGGLE then
-    vim.system({ vim.env.STICKY_NOTE_TOGGLE }, { detach = true })
+    vim.system({ vim.env.STICKY_NOTE_TOGGLE, "toggle" }, { detach = true })
   end
 end, { nowait = true })
 map("n", "Q", "q")
@@ -223,17 +223,7 @@ end
 -- voice task (voice.sh, Meta+Shift+H): Handy records, then pastes the text into the focused window
 -- like after Meta+H. The note takes the focus and turns that one paste into a task. Whether Handy
 -- records is read from its microphone stream, so stopping with Meta+H or cancelling works too.
-local focused = true
-on({ "FocusGained" }, function() focused = true end)
-on({ "FocusLost" }, function() focused = false end)
-
-local function toggle_window() vim.system({ vim.env.STICKY_NOTE_TOGGLE }, { detach = true }) end
-local function take_focus(tries)
-  if focused or tries == 0 then return end
-  -- visible without focus: the first toggle hides it, the second one shows it with focus
-  toggle_window()
-  vim.defer_fn(function() take_focus(tries - 1) end, 700)
-end
+local function take_focus() vim.system({ vim.env.STICKY_NOTE_TOGGLE }, { detach = true }) end
 
 local voice, deadline = nil, 0 -- nil, "starting", "listening" or "transcribing"
 local timer = vim.uv.new_timer()
@@ -254,7 +244,7 @@ local function poll()
       if voice ~= "listening" then set_voice("listening") end
     elseif voice == "listening" then
       set_voice("transcribing", 60) -- the model may have to load first
-      take_focus(2)
+      take_focus()
     elseif vim.uv.now() > deadline then -- cancelled, nothing said, or Handy didn't start
       set_voice(nil)
     end
@@ -264,7 +254,7 @@ end
 function _G.StickyVoice()
   if voice ~= "listening" then
     set_voice("starting", 10)
-    take_focus(2)
+    take_focus()
     timer:start(300, 300, vim.schedule_wrap(poll))
   end
   vim.system({ vim.env.STICKY_NOTE_HANDY or "handy", "--toggle-transcription" }, { detach = true })

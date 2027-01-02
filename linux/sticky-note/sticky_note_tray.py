@@ -12,7 +12,7 @@ TOGGLE = os.path.join(os.path.dirname(os.path.realpath(__file__)), "toggle.sh")
 
 
 def toggle():
-    subprocess.Popen([TOGGLE], start_new_session=True)
+    subprocess.Popen([TOGGLE, "toggle"], start_new_session=True)
 
 
 def main():

@@ -33,6 +33,7 @@ def toggle():
             "-o", "edge=right",
             "-o", f"columns={width}px",
             "-o", "focus_policy=on-demand",
+            "-o", "hide_on_focus_loss=yes",
             "-o", "background_opacity=0.95",
             TICKRS, "--summary",
         ],

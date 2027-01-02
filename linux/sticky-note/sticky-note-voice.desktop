@@ -7,3 +7,4 @@ Icon=knotes
 NoDisplay=true
 X-KDE-GlobalAccel-CommandShortcut=true
 X-KDE-Shortcuts=Meta+Shift+H
+StartupNotify=false
