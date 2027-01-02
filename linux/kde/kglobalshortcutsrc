@@ -283,3 +283,9 @@ _launch=Ctrl+Shift+E
 CurrentMonitorScreenShot=none
 OpenWithoutScreenshot=none
 RectangularRegionScreenShot=Ctrl+Alt+$
+
+[services][sticky-note-toggle.desktop]
+_launch=Meta+N
+
+[services][sticky-note-voice.desktop]
+_launch=Meta+Shift+H

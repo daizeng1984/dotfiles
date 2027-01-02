@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Sticky note tray
+Comment=Tray icon that toggles the sticky note
+Exec=sh -c 'exec /usr/bin/python3 ~/.dotfiles/linux/sticky-note/sticky_note_tray.py'
+Icon=knotes
+X-KDE-autostart-after=panel

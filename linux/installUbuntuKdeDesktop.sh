@@ -51,7 +51,7 @@ sudo apt install -y build-essential automake pkg-config git \
     alacritty \
     pdftk-java sshfs \
     tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-tra tesseract-ocr-chi-sim tesseract-ocr-jpn \
-    python3-pyqt6 qt6-tools-dev-tools \
+    python3-pyqt6 pulseaudio-utils qt6-tools-dev-tools \
     python3-gdbm   # dbm.gnu for setupLockscreenPin.sh, not in ubuntu's stock python3
 # wkhtmltopdf: not packaged in Ubuntu 26.04
 # font: Ubuntu Sans Mono already ships with Ubuntu (fonts-ubuntu)
@@ -154,6 +154,8 @@ cargo install tickrs
 # tickrs tray popup autostart (kitty + python3-pyqt6 installed above)
 mkdir -p ~/.config/autostart
 ln -sf $DOTFILES_HOME/linux/tickrs-tray/tickrs-tray.desktop ~/.config/autostart/tickrs-tray.desktop
+# sticky note (Meta+N, Meta+Shift+H voice task, tray icon), after the kglobalshortcutsrc copy above
+$DOTFILES_HOME/linux/sticky-note/install.sh
 
 # KDE lock screen PIN, only asks with a terminal and when no PIN is set
 if [ ! -f /etc/security/lockpin.db ] && [ -t 0 ]; then

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Sticky Note: Voice Task
+Comment=Dictate a task into the sticky note with Handy (bound to Meta+Shift+H by install.sh)
+Exec=sh -c 'exec ~/.dotfiles/linux/sticky-note/voice.sh'
+Icon=knotes
+NoDisplay=true
+X-KDE-GlobalAccel-CommandShortcut=true
+X-KDE-Shortcuts=Meta+Shift+H

@@ -225,9 +225,11 @@ cargo install tickrs
 # tickrs tray popup (KDE): autostart the tray icon
 # needs kitty (quick-access-terminal kitten), PyQt6 for system python, and tickrs
 # itself (nix programs.nix or `cargo install tickrs`)
-sudo dnf install -y kitty
+sudo dnf install -y kitty python3-pyqt6-base pulseaudio-utils
 mkdir -p ~/.config/autostart
 ln -sf $DOTFILES_HOME/linux/tickrs-tray/tickrs-tray.desktop ~/.config/autostart/tickrs-tray.desktop
+# sticky note (Meta+N, Meta+Shift+H voice task, tray icon), after the kglobalshortcutsrc copy above
+$DOTFILES_HOME/linux/sticky-note/install.sh
 
 # Dropbox client: maestral with its tray GUI. pipx venv on the pixi env "maestral"
 # (pixi/pixi-global.toml, python pinned there), not /usr/bin/python3: a Fedora upgrade that

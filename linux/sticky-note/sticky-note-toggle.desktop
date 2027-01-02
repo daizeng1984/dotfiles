@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sticky Note
+Comment=Show/hide the sticky note (bound to Meta+N by install.sh)
+Exec=sh -c 'exec ~/.dotfiles/linux/sticky-note/toggle.sh'
+Icon=knotes
+X-KDE-GlobalAccel-CommandShortcut=true
+X-KDE-Shortcuts=Meta+N
